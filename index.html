@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seen Through Tanya's Eyes</title>
+  <meta name="description" content="A quiet record of what passed by — light, life, and the spaces between." />
+
+  <!-- Social preview (optional) -->
+  <meta property="og:title" content="Seen Through Tanya's Eyes" />
+  <meta property="og:description" content="Light, life, and the spaces between." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg: #0b0d12;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --line: rgba(255,255,255,.12);
+      --accent: #caa46a; /* warm gold */
+      --accent2: #7bd6ff; /* cool */
+      --shadow: 0 18px 48px rgba(0,0,0,.45);
+      --r: 18px;
+      --max: 1100px;
+    }
+
+    [data-theme="light"]{
+      --bg: #f6f3ee;
+      --card: rgba(0,0,0,.05);
+      --card2: rgba(0,0,0,.06);
+      --text: rgba(10,12,18,.92);
+      --muted: rgba(10,12,18,.68);
+      --line: rgba(10,12,18,.14);
+      --shadow: 0 18px 48px rgba(0,0,0,.18);
+      --accent: #7a4f2a;
+      --accent2: #1677ff;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% -20%, rgba(123,214,255,.20), transparent 60%),
+                  radial-gradient(900px 700px at 90% 0%, rgba(202,164,106,.20), transparent 55%),
+                  radial-gradient(900px 700px at 50% 120%, rgba(202,164,106,.10), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      letter-spacing: .2px;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width: var(--max); margin: 0 auto; padding: 22px 16px 80px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding: 10px 0 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .mark{
+      width:38px; height:38px; border-radius: 12px;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255,255,255,.55), transparent 40%),
+        linear-gradient(135deg, rgba(202,164,106,.95), rgba(123,214,255,.85));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .brand h1{
+      font-size: 14px; margin:0; letter-spacing:.16em; text-transform:uppercase;
+      color: var(--muted);
+    }
+
+    .btn{
+      border:1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:10px;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background: var(--card2); border-color: rgba(255,255,255,.22)}
+    .btn:active{transform: translateY(0px) scale(.99)}
+    .icon{width:18px;height:18px; opacity:.9}
+
+    .hero{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border-radius: calc(var(--r) + 6px);
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(500px 320px at 20% 30%, rgba(123,214,255,.25), transparent 60%),
+        radial-gradient(520px 340px at 85% 10%, rgba(202,164,106,.25), transparent 60%);
+      pointer-events:none;
+      filter: blur(10px);
+      opacity:.75;
+    }
+    .hero-inner{position:relative; display:grid; gap:16px}
+    .title{
+      font-size: clamp(28px, 4.8vw, 52px);
+      line-height: 1.05;
+      margin:0;
+      letter-spacing: -0.02em;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 70ch;
+    }
+    .meta{
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+      margin-top: 4px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.10);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      display:inline-flex; gap:8px; align-items:center;
+    }
+    [data-theme="light"] .pill{background: rgba(255,255,255,.35)}
+    .dot{
+      width:7px;height:7px;border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 3px rgba(202,164,106,.14);
+    }
+
+    .grid{
+      display:grid; gap:16px;
+      margin-top: 18px;
+      grid-template-columns: 1.2fr .8fr;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--r);
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.20);
+    }
+    .card h2{
+      margin: 0 0 8px;
+      font-size: 15px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card p{margin:0; color: var(--text)}
+    .card small{color: var(--muted)}
+
+    .controls{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 14px;
+    }
+    input[type="search"]{
+      flex:1;
+      min-width: 220px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.10);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      outline:none;
+    }
+    [data-theme="light"] input[type="search"]{background: rgba(255,255,255,.35)}
+    input[type="search"]::placeholder{color: var(--muted)}
+    select{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.10);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      outline:none;
+      cursor:pointer;
+    }
+    [data-theme="light"] select{background: rgba(255,255,255,.35)}
+
+    .gallery{
+      margin-top: 18px;
+      display:grid; gap:12px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 900px){ .gallery{grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 540px){ .gallery{grid-template-columns: 1fr;} }
+
+    .shot{
+      position:relative;
+      border-radius: 16px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.10);
+      cursor:pointer;
+      transform: translateZ(0);
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+    }
+    .shot:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.22);
+      box-shadow: 0 16px 36px rgba(0,0,0,.35);
+    }
+    .shot img{
+      width:100%; height: 260px;
+      object-fit: cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .shot .cap{
+      position:absolute; left:0; right:0; bottom:0;
+      padding: 10px 10px 12px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.65));
+      color: rgba(255,255,255,.92);
+      font-size: 13px;
+      display:flex; justify-content:space-between; gap:10px; align-items:flex-end;
+    }
+    .shot .cap span{opacity:.95}
+    .tag{
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.90);
+      white-space:nowrap;
+    }
+
+    .footer{
+      margin-top: 24px;
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:center; justify-content:space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Lightbox */
+    .lb{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.78);
+      display:none;
+      align-items:center; justify-content:center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .lb.open{display:flex}
+    .lb-card{
+      width:min(980px, 100%);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius: 18px;
+      overflow:hidden;
+      background: rgba(15,16,22,.92);
+      box-shadow: 0 24px 80px rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+    }
+    .lb-head{
+      display:flex; justify-content:space-between; align-items:center;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.86);
+      gap:10px;
+    }
+    .lb-title{font-size:14px; color: rgba(255,255,255,.86)}
+    .lb-actions{display:flex; gap:8px}
+    .lb-body{
+      background: #000;
+      display:flex; align-items:center; justify-content:center;
+      max-height: 78vh;
+    }
+    .lb-body img{
+      width:100%;
+      height:auto;
+      max-height: 78vh;
+      object-fit: contain;
+      display:block;
+    }
+    .xbtn{
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.92);
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <h1>Seen Through Tanya’s Eyes</h1>
+      </div>
+      <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5 3.6 3.6M20.4 20.4 19 19M19 5l1.4-1.4M3.6 20.4 5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Theme</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <h2 class="title">Seen Through<br/>Tanya’s Eyes</h2>
+        <p class="subtitle">A quiet record of what passed by — light, life, and the spaces between. No staging. No noise. Just witness.</p>
+        <div class="meta">
+          <span class="pill"><span class="dot"></span> Photo Journal</span>
+          <span class="pill">Moments • Places • Texture</span>
+          <span class="pill">Updated as we go</span>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h2>About</h2>
+            <p>
+              This is a living album — a place to hold the small things that matter.
+              A sky that looked unreal. A street that felt like a memory. A quiet detail that most people missed.
+              <br/><br/>
+              If it made Tanya pause… it belongs here.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>How to add photos</h2>
+            <p>
+              Put images in a folder named <b>photos/</b> and update the list in the code (search for <b>GALLERY_ITEMS</b>).
+              Keep filenames simple (no spaces).
+              <br/><br/>
+              <small>Tip: Use JPG/WebP for fast load. Phone photos are fine.</small>
+            </p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <input id="search" type="search" placeholder="Search captions… (e.g., 'rain', 'sky', 'Seattle')" />
+          <select id="tag">
+            <option value="all">All tags</option>
+          </select>
+          <button class="btn" id="shuffleBtn" type="button" title="Shuffle gallery">
+            <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M16 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 20l6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 4l6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 13l2 2c1 1 2 2 4 2h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M21 16v5h-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 11l2-2c1-1 2-2 4-2h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Shuffle</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div class="gallery" id="gallery" aria-label="Photo gallery"></div>
+
+      <div class="footer">
+        <div>© <span id="year"></span> Seen Through Tanya’s Eyes</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <span>Built simple. Built quiet.</span>
+          <span>•</span>
+          <a href="#" id="toTop">Back to top</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lb-card">
+      <div class="lb-head">
+        <div class="lb-title" id="lbTitle">—</div>
+        <div class="lb-actions">
+          <button class="xbtn" id="prevBtn" type="button" aria-label="Previous">←</button>
+          <button class="xbtn" id="nextBtn" type="button" aria-label="Next">→</button>
+          <button class="xbtn" id="closeBtn" type="button" aria-label="Close">Close ✕</button>
+        </div>
+      </div>
+      <div class="lb-body">
+        <img id="lbImg" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -------------------------
+    // EDIT THIS LIST to add photos
+    // Put your images in /photos/
+    // -------------------------
+    const GALLERY_ITEMS = [
+      // Example placeholders — replace with your own images:
+      { src: "photos/sample-01.jpg", caption: "Morning light on glass", tag: "light" },
+      { src: "photos/sample-02.jpg", caption: "Rain on pavement", tag: "streets" },
+      { src: "photos/sample-03.jpg", caption: "Sky doing impossible things", tag: "sky" },
+      { src: "photos/sample-04.jpg", caption: "Quiet corner, loud color", tag: "color" },
+      { src: "photos/sample-05.jpg", caption: "Hands, work, and warmth", tag: "life" },
+      { src: "photos/sample-06.jpg", caption: "Water + stone + time", tag: "nature" }
+    ];
+
+    // Theme
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("tanya_theme");
+    if (savedTheme) root.setAttribute("data-theme", savedTheme);
+
+    themeBtn.addEventListener("click", () => {
+      const cur = root.getAttribute("data-theme") || "dark";
+      const next = cur === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("tanya_theme", next);
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Back to top
+    document.getElementById("toTop").addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Filters
+    const galleryEl = document.getElementById("gallery");
+    const searchEl = document.getElementById("search");
+    const tagEl = document.getElementById("tag");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+
+    function uniqueTags(items){
+      return Array.from(new Set(items.map(i => i.tag).filter(Boolean))).sort((a,b)=>a.localeCompare(b));
+    }
+
+    function populateTags(){
+      const tags = uniqueTags(GALLERY_ITEMS);
+      tags.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = t;
+        tagEl.appendChild(opt);
+      });
+    }
+
+    function matches(item, q, tag){
+      const ql = (q||"").trim().toLowerCase();
+      const okQ = !ql || (item.caption||"").toLowerCase().includes(ql) || (item.tag||"").toLowerCase().includes(ql);
+      const okT = tag === "all" || item.tag === tag;
+      return okQ && okT;
+    }
+
+    function render(){
+      const q = searchEl.value;
+      const tag = tagEl.value;
+      const items = GALLERY_ITEMS.filter(i => matches(i, q, tag));
+
+      galleryEl.innerHTML = "";
+
+      items.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "shot";
+        div.setAttribute("data-index", String(GALLERY_ITEMS.indexOf(item)));
+
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.src = item.src;
+        img.alt = item.caption || "Photo";
+
+        const cap = document.createElement("div");
+        cap.className = "cap";
+
+        const left = document.createElement("span");
+        left.textContent = item.caption || "";
+
+        const t = document.createElement("span");
+        t.className = "tag";
+        t.textContent = item.tag || "";
+
+        cap.appendChild(left);
+        cap.appendChild(t);
+
+        div.appendChild(img);
+        div.appendChild(cap);
+
+        div.addEventListener("click", () => openLightbox(GALLERY_ITEMS.indexOf(item)));
+        galleryEl.appendChild(div);
+      });
+
+      if (!items.length){
+        const empty = document.createElement("div");
+        empty.className = "card";
+        empty.style.gridColumn = "1 / -1";
+        empty.innerHTML = `
+          <h2>Nothing matched</h2>
+          <p style="margin:0;color:var(--muted)">Try a different tag or search.</p>
+        `;
+        galleryEl.appendChild(empty);
+      }
+    }
+
+    // Shuffle
+    function shuffleArray(arr){
+      for (let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+    shuffleBtn.addEventListener("click", () => {
+      shuffleArray(GALLERY_ITEMS);
+      render();
+    });
+
+    searchEl.addEventListener("input", render);
+    tagEl.addEventListener("change", render);
+
+    // Lightbox
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const closeBtn = document.getElementById("closeBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let lbIndex = 0;
+
+    function openLightbox(index){
+      lbIndex = Math.max(0, Math.min(GALLERY_ITEMS.length - 1, index));
+      const item = GALLERY_ITEMS[lbIndex];
+      lbImg.src = item.src;
+      lbImg.alt = item.caption || "Photo";
+      lbTitle.textContent = item.caption ? `${item.caption}  •  ${item.tag || ""}` : (item.tag || "");
+      lb.classList.add("open");
+    }
+    function closeLightbox(){
+      lb.classList.remove("open");
+      lbImg.src = "";
+    }
+    function prev(){
+      lbIndex = (lbIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+      openLightbox(lbIndex);
+    }
+    function next(){
+      lbIndex = (lbIndex + 1) % GALLERY_ITEMS.length;
+      openLightbox(lbIndex);
+    }
+
+    closeBtn.addEventListener("click", closeLightbox);
+    prevBtn.addEventListener("click", prev);
+    nextBtn.addEventListener("click", next);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+
+    window.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") next();
+    });
+
+    // Init
+    populateTags();
+    render();
+  </script>
+</body>
+</html>
